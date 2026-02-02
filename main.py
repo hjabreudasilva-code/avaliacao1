@@ -41,7 +41,8 @@ def submit():
     data = request.json
     level = data.get('level')
     
-    if level not in ['Muito Satisfeito', 'Satisfeito', 'Insatisfeito']:
+    valid_levels = ['Muito Satisfeito', 'Satisfeito', 'Indiferente', 'Insatisfeito']
+    if level not in valid_levels:
         return jsonify({'status': 'error', 'message': 'Invalid level'}), 400
         
     now = datetime.now()
