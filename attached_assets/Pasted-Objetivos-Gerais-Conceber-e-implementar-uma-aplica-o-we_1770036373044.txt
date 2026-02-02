@@ -1,0 +1,77 @@
+Objetivos Gerais
+﻿﻿Conceber e implementar uma aplicação web full-stack
+﻿﻿Recolher e persistir dados em base de dados relacional
+﻿﻿Criar interfaces responsivas e acessíveis
+﻿﻿Desenvolver uma área administrativa com análise de dados
+﻿﻿Integrar funcionalidades de exportação e estatísticas
+﻿﻿Utilizar GitHub e deploy em cloud gratuita
+﻿﻿Promover autonomia, organização e pensamento crítico
+Funcionalidades Obrigatórias
+1 Interface Pública (Secretaria)
+A aplicação deverá apresentar:
+• Três botões principais, representados por emojis:
+Muito Satisfeito
+Satisfeito
+Insatisfeito
+﻿﻿Interface full screen, adequada a tablets
+﻿﻿Feedback visual após o clique:
+﻿﻿Mensagem temporária de agradecimento
+﻿﻿Bloqueio de múltiplos cliques consecutivos (timeout)
+﻿﻿Registo automático de:
+Grau de satisfação﻿﻿Data e hora
+﻿﻿Dia da semana (campo adicional)
+2 Gestão de Dados (Base de Dados)
+A base de dados deverá:
+﻿﻿Ser criada automaticamente pela aplicação
+﻿﻿Conter pelo menos:
+ID
+﻿﻿Grau de satisfação
+Data
+Hora
+﻿﻿Garantir persistência correta dos dados
+﻿﻿Permitir consultas agregadas (contagens, filtros)
+3
+Área de Administração (Obrigatória)
+A aplicação deverá incluir uma área de administração acessível por URL reservado, contendo:
+﻿﻿Acesso
+﻿﻿URL personalizada (ex.: /admin_2026)
+﻿﻿(Opcional) Proteção com password simples
+Estatísticas
+﻿﻿Totais por tipo de satistação
+﻿﻿Percentagens relativas
+﻿﻿Gráfico de barras (Chart.js)
+﻿﻿(Opcional) Gráfico circular
+Análise Temporal
+• Filtragem por dia
+﻿﻿Visualização apenas do dia atual
+﻿﻿Comparação entre dias diferentes (opcional)
+Histórico﻿Tabela com todos os registos
+﻿﻿Ordenação por data
+﻿﻿Paginação simples ou limite de registos
+4 Exportação de Dados
+A aplicação deverá permitir exportar os dados para:
+﻿﻿CSV (Excel)
+﻿﻿TXT
+﻿﻿(Opcional) Exportação filtrada por data
+5] Usabilidade e Responsividade
+﻿﻿Interface adaptável a:
+﻿﻿Tablet
+o Smartphone
+• Computador
+Botões grandes, legíveis e acessiveis
+Respeito por princípios básicos de UX/UI
+gens, filtros)
+( Tecnologias Obrigatórias
+• Python 3
+• Flask
+• SQLite
+• HTML5 / CSS3
+• JavaScript
+• Chart.js
+• GitHub
+
+dministração acessível por URL
+n_2026)
+sword simples
+SEORMIDADE
+Plataforma gratuita de deploy (ex.: Render)
