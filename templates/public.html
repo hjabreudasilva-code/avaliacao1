@@ -43,31 +43,26 @@
         </div>
     </div>
 
-    <div class="text-center w-full max-w-[90vw] px-4">
-        <div class="mb-12">
+    <div class="text-center w-full max-w-6xl px-4">
+        <div class="mb-16">
             <h1 class="text-6xl md:text-7xl font-black text-slate-900 mb-4 tracking-tight">Avalie-nos</h1>
             <p class="text-2xl text-slate-500 font-medium">Sua opinião ajuda-nos a melhorar o nosso serviço.</p>
         </div>
         
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-            <button onclick="submitVote('Muito Satisfeito')" class="emoji-card bg-white p-8 rounded-[2.5rem] shadow-xl hover:shadow-2xl border-b-8 border-green-500 flex flex-col items-center">
-                <span class="text-8xl mb-4 animate__animated animate__pulse animate__infinite">🤩</span>
-                <span class="text-xl font-black text-green-600 uppercase tracking-wider">Muito Satisfeito</span>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+            <button onclick="submitVote('Muito Satisfeito')" class="emoji-card bg-white p-10 rounded-[3rem] shadow-xl hover:shadow-2xl border-b-8 border-green-500 flex flex-col items-center">
+                <span class="text-9xl mb-6 animate__animated animate__pulse animate__infinite">🤩</span>
+                <span class="text-3xl font-black text-green-600 uppercase tracking-wider">Muito Satisfeito</span>
             </button>
             
-            <button onclick="submitVote('Satisfeito')" class="emoji-card bg-white p-8 rounded-[2.5rem] shadow-xl hover:shadow-2xl border-b-8 border-blue-500 flex flex-col items-center">
-                <span class="text-8xl mb-4">🙂</span>
-                <span class="text-xl font-black text-blue-600 uppercase tracking-wider">Satisfeito</span>
-            </button>
-
-            <button onclick="submitVote('Indiferente')" class="emoji-card bg-white p-8 rounded-[2.5rem] shadow-xl hover:shadow-2xl border-b-8 border-yellow-500 flex flex-col items-center">
-                <span class="text-8xl mb-4">😐</span>
-                <span class="text-xl font-black text-yellow-600 uppercase tracking-wider">Indiferente</span>
+            <button onclick="submitVote('Satisfeito')" class="emoji-card bg-white p-10 rounded-[3rem] shadow-xl hover:shadow-2xl border-b-8 border-blue-500 flex flex-col items-center">
+                <span class="text-9xl mb-6">🙂</span>
+                <span class="text-3xl font-black text-blue-600 uppercase tracking-wider">Satisfeito</span>
             </button>
             
-            <button onclick="submitVote('Insatisfeito')" class="emoji-card bg-white p-8 rounded-[2.5rem] shadow-xl hover:shadow-2xl border-b-8 border-red-500 flex flex-col items-center">
-                <span class="text-8xl mb-4">😕</span>
-                <span class="text-xl font-black text-red-600 uppercase tracking-wider">Insatisfeito</span>
+            <button onclick="submitVote('Insatisfeito')" class="emoji-card bg-white p-10 rounded-[3rem] shadow-xl hover:shadow-2xl border-b-8 border-red-500 flex flex-col items-center">
+                <span class="text-9xl mb-6">😕</span>
+                <span class="text-3xl font-black text-red-600 uppercase tracking-wider">Insatisfeito</span>
             </button>
         </div>
     </div>
