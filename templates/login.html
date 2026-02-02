@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AutoAdmin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: #0f172a; font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="h-screen flex items-center justify-center p-4">
+    <div class="bg-white p-10 rounded-[2.5rem] shadow-2xl w-full max-w-md">
+        <div class="text-center mb-10">
+            <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-lock text-white text-2xl"></i>
+            </div>
+            <h1 class="text-3xl font-black text-slate-900 tracking-tighter">ÁREA RESTRITA</h1>
+            <p class="text-slate-500 font-medium">Insira a palavra-passe para aceder</p>
+        </div>
+
+        <form method="POST" class="space-y-6">
+            <div>
+                <input type="password" name="password" placeholder="Palavra-passe" 
+                    class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition font-bold" required>
+            </div>
+            {% if error %}
+            <p class="text-red-500 text-sm font-bold text-center animate__animated animate__shakeX">{{ error }}</p>
+            {% endif %}
+            <button type="submit" class="w-full bg-blue-600 text-white p-5 rounded-2xl font-black uppercase tracking-widest hover:bg-blue-700 transition shadow-lg shadow-blue-200">
+                Entrar no Painel
+            </button>
+        </form>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+</body>
+</html>
