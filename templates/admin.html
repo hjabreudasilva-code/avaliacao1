@@ -16,102 +16,91 @@
         .gradient-bg {
             background: linear-gradient(120deg, #f0f9ff 0%, #e0f2fe 100%);
         }
+        /* Custom scrollbar for better look on all devices */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
     </style>
 </head>
-<body class="gradient-bg min-h-screen p-4 md:p-8">
+<body class="gradient-bg min-h-screen p-4 sm:p-6 lg:p-8">
     <div class="max-w-7xl mx-auto">
         <!-- Header -->
-        <header class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
+        <header class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-8 gap-6">
             <div>
-                <h1 class="text-4xl font-black text-slate-900 tracking-tight flex items-center">
+                <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight flex items-center">
                     <i class="fas fa-chart-line mr-4 text-blue-600"></i> Painel de Análise
                 </h1>
                 <p class="text-slate-500 font-medium">Monitorização em tempo real da satisfação dos clientes.</p>
             </div>
-            <div class="flex gap-3">
-                <a href="/export/csv" class="glass-card flex items-center px-6 py-3 rounded-2xl text-green-700 font-bold hover:bg-green-50 transition shadow-sm border-green-100">
-                    <i class="fas fa-file-excel mr-2"></i> Exportar CSV
+            <div class="flex flex-wrap gap-3 w-full lg:w-auto">
+                <a href="/export/csv" class="glass-card flex-1 lg:flex-none flex items-center justify-center px-6 py-3 rounded-2xl text-green-700 font-bold hover:bg-green-50 transition shadow-sm border-green-100 whitespace-nowrap">
+                    <i class="fas fa-file-excel mr-2"></i> CSV
                 </a>
-                <a href="/export/txt" class="glass-card flex items-center px-6 py-3 rounded-2xl text-blue-700 font-bold hover:bg-blue-50 transition shadow-sm border-blue-100">
-                    <i class="fas fa-file-alt mr-2"></i> Relatório TXT
+                <a href="/export/txt" class="glass-card flex-1 lg:flex-none flex items-center justify-center px-6 py-3 rounded-2xl text-blue-700 font-bold hover:bg-blue-50 transition shadow-sm border-blue-100 whitespace-nowrap">
+                    <i class="fas fa-file-alt mr-2"></i> TXT
                 </a>
             </div>
         </header>
 
-        <!-- Stats Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
-            <div class="glass-card p-8 rounded-[2rem] shadow-sm hover:shadow-md transition">
-                <div class="flex items-center mb-4">
-                    <div class="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-600 mr-4">
-                        <i class="fas fa-users text-xl"></i>
-                    </div>
-                    <p class="text-slate-500 font-bold text-sm uppercase tracking-wider">Total Votos</p>
-                </div>
-                <p class="text-5xl font-black text-slate-900">{{ total }}</p>
+        <!-- Stats Cards Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-10">
+            <div class="glass-card p-5 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] shadow-sm hover:shadow-md transition">
+                <p class="text-slate-500 font-bold text-[10px] sm:text-xs uppercase tracking-wider mb-2">Total Votos</p>
+                <p class="text-3xl sm:text-5xl font-black text-slate-900">{{ total }}</p>
             </div>
             
-            <div class="glass-card p-8 rounded-[2rem] shadow-sm hover:shadow-md transition border-l-8 border-green-500">
-                <div class="flex items-center mb-4">
-                    <div class="w-12 h-12 rounded-2xl bg-green-50 flex items-center justify-center text-green-600 mr-4">
-                        <i class="fas fa-laugh-beam text-xl"></i>
-                    </div>
-                    <p class="text-slate-500 font-bold text-sm uppercase tracking-wider">Muitos Satisfeitos</p>
-                </div>
-                <p class="text-5xl font-black text-green-600">{{ stats.get('Muito Satisfeito', 0) }}</p>
+            <div class="glass-card p-5 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] shadow-sm hover:shadow-md transition border-l-4 sm:border-l-8 border-green-500">
+                <p class="text-slate-500 font-bold text-[10px] sm:text-xs uppercase tracking-wider mb-2">M. Satisfeitos</p>
+                <p class="text-3xl sm:text-5xl font-black text-green-600">{{ stats.get('Muito Satisfeito', 0) }}</p>
             </div>
 
-            <div class="glass-card p-8 rounded-[2rem] shadow-sm hover:shadow-md transition border-l-8 border-blue-500">
-                <div class="flex items-center mb-4">
-                    <div class="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600 mr-4">
-                        <i class="fas fa-smile text-xl"></i>
-                    </div>
-                    <p class="text-slate-500 font-bold text-sm uppercase tracking-wider">Satisfeitos</p>
-                </div>
-                <p class="text-5xl font-black text-blue-600">{{ stats.get('Satisfeito', 0) }}</p>
+            <div class="glass-card p-5 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] shadow-sm hover:shadow-md transition border-l-4 sm:border-l-8 border-blue-500">
+                <p class="text-slate-500 font-bold text-[10px] sm:text-xs uppercase tracking-wider mb-2">Satisfeitos</p>
+                <p class="text-3xl sm:text-5xl font-black text-blue-600">{{ stats.get('Satisfeito', 0) }}</p>
             </div>
 
-            <div class="glass-card p-8 rounded-[2rem] shadow-sm hover:shadow-md transition border-l-8 border-red-500">
-                <div class="flex items-center mb-4">
-                    <div class="w-12 h-12 rounded-2xl bg-red-50 flex items-center justify-center text-red-600 mr-4">
-                        <i class="fas fa-frown text-xl"></i>
-                    </div>
-                    <p class="text-slate-500 font-bold text-sm uppercase tracking-wider">Insatisfeitos</p>
-                </div>
-                <p class="text-5xl font-black text-red-600">{{ stats.get('Insatisfeito', 0) }}</p>
+            <div class="glass-card p-5 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] shadow-sm hover:shadow-md transition border-l-4 sm:border-l-8 border-red-500">
+                <p class="text-slate-500 font-bold text-[10px] sm:text-xs uppercase tracking-wider mb-2">Insatisfeitos</p>
+                <p class="text-3xl sm:text-5xl font-black text-red-600">{{ stats.get('Insatisfeito', 0) }}</p>
             </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10">
-            <!-- Main Chart -->
-            <div class="lg:col-span-2 glass-card p-10 rounded-[2.5rem] shadow-sm">
+        <!-- Main Content Area -->
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-8 mb-10">
+            <!-- Main Chart Card -->
+            <div class="xl:col-span-2 glass-card p-6 sm:p-10 rounded-[2rem] sm:rounded-[2.5rem] shadow-sm">
                 <div class="flex justify-between items-center mb-8">
-                    <h3 class="text-2xl font-black text-slate-800">Tendências de Satisfação</h3>
-                    <div class="flex gap-2">
-                        <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold">Hoje</span>
-                    </div>
+                    <h3 class="text-xl sm:text-2xl font-black text-slate-800">Tendências</h3>
+                    <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-[10px] font-bold uppercase">Hoje</span>
                 </div>
-                <div class="h-80">
+                <div class="h-64 sm:h-80 w-full">
                     <canvas id="satisfactionChart"></canvas>
                 </div>
             </div>
 
-            <!-- List -->
-            <div class="glass-card p-10 rounded-[2.5rem] shadow-sm overflow-hidden flex flex-col">
-                <h3 class="text-2xl font-black text-slate-800 mb-8">Fluxo Recente</h3>
-                <div class="overflow-y-auto flex-1 pr-2 space-y-4">
-                    {% for row in history %}
-                    <div class="flex items-center p-4 rounded-2xl border border-slate-50 hover:bg-slate-50 transition group">
-                        <div class="w-10 h-10 rounded-full flex items-center justify-center mr-4 text-2xl
-                            {% if row['satisfaction_level'] == 'Muito Satisfeito' %}bg-green-50{% elif row['satisfaction_level'] == 'Satisfeito' %}bg-blue-50{% else %}bg-red-50{% endif %}">
-                            {% if row['satisfaction_level'] == 'Muito Satisfeito' %}🤩{% elif row['satisfaction_level'] == 'Satisfeito' %}🙂{% else %}😕{% endif %}
+            <!-- List Card -->
+            <div class="glass-card p-6 sm:p-10 rounded-[2rem] sm:rounded-[2.5rem] shadow-sm flex flex-col max-h-[500px] xl:max-h-none">
+                <h3 class="text-xl sm:text-2xl font-black text-slate-800 mb-6 sm:mb-8">Fluxo Recente</h3>
+                <div class="overflow-y-auto flex-1 pr-2 space-y-3 sm:space-y-4">
+                    {% if history %}
+                        {% for row in history %}
+                        <div class="flex items-center p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-50 hover:bg-white transition group shadow-sm">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center mr-3 sm:mr-4 text-2xl
+                                {% if row['satisfaction_level'] == 'Muito Satisfeito' %}bg-green-50{% elif row['satisfaction_level'] == 'Satisfeito' %}bg-blue-50{% else %}bg-red-50{% endif %}">
+                                {% if row['satisfaction_level'] == 'Muito Satisfeito' %}🤩{% elif row['satisfaction_level'] == 'Satisfeito' %}🙂{% else %}😕{% endif %}
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-bold text-slate-800 text-sm sm:text-base truncate">{{ row['satisfaction_level'] }}</p>
+                                <p class="text-[10px] sm:text-xs text-slate-400 font-medium">{{ row['time'] }} • {{ row['day_of_week']|truncate(3, True, '') }}</p>
+                            </div>
                         </div>
-                        <div class="flex-1">
-                            <p class="font-bold text-slate-800">{{ row['satisfaction_level'] }}</p>
-                            <p class="text-xs text-slate-400 font-medium">{{ row['day_of_week'] }}, {{ row['time'] }}</p>
+                        {% endfor %}
+                    {% else %}
+                        <div class="flex flex-col items-center justify-center h-full text-slate-400 py-10">
+                            <i class="fas fa-inbox text-4xl mb-4"></i>
+                            <p class="font-medium">Nenhum registo ainda</p>
                         </div>
-                        <div class="text-[10px] font-bold text-slate-300 group-hover:text-blue-400 transition">#{{ row['id'] }}</div>
-                    </div>
-                    {% endfor %}
+                    {% endif %}
                 </div>
             </div>
         </div>
@@ -126,9 +115,8 @@
         new Chart(ctx, {
             type: 'bar',
             data: {
-                labels: ['Muito Satisfeito', 'Satisfeito', 'Insatisfeito'],
+                labels: ['M. Satisfeito', 'Satisfeito', 'Insatisfeito'],
                 datasets: [{
-                    label: 'Votos Atuais',
                     data: [
                         {{ stats.get('Muito Satisfeito', 0) }},
                         {{ stats.get('Satisfeito', 0) }},
@@ -139,27 +127,18 @@
                         'rgba(59, 130, 246, 0.85)',
                         'rgba(239, 68, 68, 0.85)'
                     ],
-                    borderRadius: 20,
-                    barThickness: 60
+                    borderRadius: 12,
+                    barThickness: 'flex',
+                    maxBarThickness: 50
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false }
-                },
+                plugins: { legend: { display: false } },
                 scales: {
-                    y: {
-                        beginAtZero: true,
-                        grid: { display: false },
-                        border: { display: false }
-                    },
-                    x: {
-                        grid: { display: false },
-                        border: { display: false },
-                        ticks: { color: '#1e293b', font: { size: 14, weight: '800' } }
-                    }
+                    y: { beginAtZero: true, grid: { display: false }, border: { display: false }, ticks: { precision: 0 } },
+                    x: { grid: { display: false }, border: { display: false }, ticks: { color: '#1e293b', font: { size: 11, weight: '800' } } }
                 }
             }
         });

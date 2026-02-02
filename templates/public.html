@@ -9,14 +9,18 @@
     <style>
         body { 
             background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-            overflow: hidden; 
+            overflow-x: hidden; 
             font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .emoji-card {
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .emoji-card:hover {
-            transform: translateY(-10px) scale(1.05);
+            transform: translateY(-5px) scale(1.02);
         }
         .emoji-card:active {
             transform: scale(0.95);
@@ -31,38 +35,40 @@
             justify-content: center;
             align-items: center;
             flex-direction: column;
+            padding: 2rem;
         }
     </style>
 </head>
-<body class="h-screen flex items-center justify-center">
+<body class="p-4 md:p-8">
     <div id="timeout-overlay" class="timeout-overlay animate__animated animate__fadeIn">
-        <div class="bg-white p-12 rounded-3xl shadow-2xl text-center border-t-8 border-green-500">
-            <div class="text-7xl mb-6">✅</div>
-            <h2 class="text-5xl font-black text-gray-800 mb-4">Obrigado!</h2>
-            <p class="text-2xl text-gray-600">Sua avaliação foi registada com sucesso.</p>
+        <div class="bg-white p-8 md:p-12 rounded-3xl shadow-2xl text-center border-t-8 border-green-500 w-full max-w-lg">
+            <div class="text-6xl md:text-7xl mb-6">✅</div>
+            <h2 class="text-4xl md:text-5xl font-black text-gray-800 mb-4">Obrigado!</h2>
+            <p class="text-xl md:text-2xl text-gray-600">Sua avaliação foi registada com sucesso.</p>
         </div>
     </div>
 
-    <div class="text-center w-full max-w-6xl px-4">
-        <div class="mb-16">
-            <h1 class="text-6xl md:text-7xl font-black text-slate-900 mb-4 tracking-tight">Avalie-nos</h1>
-            <p class="text-2xl text-slate-500 font-medium">Sua opinião ajuda-nos a melhorar o nosso serviço.</p>
+    <div class="text-center w-full max-w-6xl mx-auto">
+        <div class="mb-10 md:mb-16">
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-black text-slate-900 mb-4 tracking-tight">Avalie-nos</h1>
+            <p class="text-lg sm:text-xl md:text-2xl text-slate-500 font-medium px-4">Sua opinião ajuda-nos a melhorar o nosso serviço.</p>
         </div>
         
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-            <button onclick="submitVote('Muito Satisfeito')" class="emoji-card bg-white p-10 rounded-[3rem] shadow-xl hover:shadow-2xl border-b-8 border-green-500 flex flex-col items-center">
-                <span class="text-9xl mb-6 animate__animated animate__pulse animate__infinite">🤩</span>
-                <span class="text-3xl font-black text-green-600 uppercase tracking-wider">Muito Satisfeito</span>
+        <!-- Responsive Grid: 1 col mobile, 3 cols tablet+ -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-12 px-4 max-w-lg sm:max-w-none mx-auto">
+            <button onclick="submitVote('Muito Satisfeito')" class="emoji-card bg-white p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-xl hover:shadow-2xl border-b-8 border-green-500 flex flex-col items-center">
+                <span class="text-7xl md:text-9xl mb-4 md:mb-6 animate__animated animate__pulse animate__infinite">🤩</span>
+                <span class="text-xl md:text-3xl font-black text-green-600 uppercase tracking-wider">Muito Satisfeito</span>
             </button>
             
-            <button onclick="submitVote('Satisfeito')" class="emoji-card bg-white p-10 rounded-[3rem] shadow-xl hover:shadow-2xl border-b-8 border-blue-500 flex flex-col items-center">
-                <span class="text-9xl mb-6">🙂</span>
-                <span class="text-3xl font-black text-blue-600 uppercase tracking-wider">Satisfeito</span>
+            <button onclick="submitVote('Satisfeito')" class="emoji-card bg-white p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-xl hover:shadow-2xl border-b-8 border-blue-500 flex flex-col items-center">
+                <span class="text-7xl md:text-9xl mb-4 md:mb-6">🙂</span>
+                <span class="text-xl md:text-3xl font-black text-blue-600 uppercase tracking-wider">Satisfeito</span>
             </button>
             
-            <button onclick="submitVote('Insatisfeito')" class="emoji-card bg-white p-10 rounded-[3rem] shadow-xl hover:shadow-2xl border-b-8 border-red-500 flex flex-col items-center">
-                <span class="text-9xl mb-6">😕</span>
-                <span class="text-3xl font-black text-red-600 uppercase tracking-wider">Insatisfeito</span>
+            <button onclick="submitVote('Insatisfeito')" class="emoji-card bg-white p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-xl hover:shadow-2xl border-b-8 border-red-500 flex flex-col items-center">
+                <span class="text-7xl md:text-9xl mb-4 md:mb-6">😕</span>
+                <span class="text-xl md:text-3xl font-black text-red-600 uppercase tracking-wider">Insatisfeito</span>
             </button>
         </div>
     </div>
