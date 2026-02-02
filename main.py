@@ -6,10 +6,45 @@ app = Flask(__name__)
 # Ensure we can serve images from attached_assets
 ASSETS_DIR = os.path.join(os.getcwd(), 'attached_assets')
 
+# Mock data for cars based on the images provided
+CARS = [
+    {
+        "id": 1,
+        "name": "Luxury Sedan",
+        "price": "R$ 150.000",
+        "year": "2023",
+        "image": "Image_(6)_1770035975466.jfif",
+        "details": "Conforto e sofisticação em cada detalhe."
+    },
+    {
+        "id": 2,
+        "name": "SUV Premium",
+        "price": "R$ 210.000",
+        "year": "2024",
+        "image": "Image_(7)_1770036038863.jfif",
+        "details": "Espaço e potência para toda a família."
+    },
+    {
+        "id": 3,
+        "name": "Esportivo Turbo",
+        "price": "R$ 350.000",
+        "year": "2022",
+        "image": "Image_(8)_1770036042500.jfif",
+        "details": "Velocidade e adrenalina pura."
+    },
+    {
+        "id": 4,
+        "name": "Hatch Moderno",
+        "price": "R$ 85.000",
+        "year": "2023",
+        "image": "Image_(9)_1770036046370.jfif",
+        "details": "Agilidade urbana com tecnologia de ponta."
+    }
+]
+
 @app.route('/')
 def index():
-    images = [f for f in os.listdir(ASSETS_DIR) if f.lower().endswith(('.png', '.jpg', '.jpeg', '.gif', '.jfif'))]
-    return render_template('index.html', images=images)
+    return render_template('index.html', cars=CARS)
 
 @app.route('/assets/<path:filename>')
 def serve_asset(filename):
