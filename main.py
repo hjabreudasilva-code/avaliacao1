@@ -47,7 +47,7 @@ def submit():
     now = datetime.now()
     date_str = now.strftime('%Y-%m-%d')
     time_str = now.strftime('%H:%M:%S')
-    day_str = now.strftime('%A') # This will be in English, can be translated if needed
+    day_str = now.strftime('%A')
     
     # Portuguese translation for day of week
     days = {
@@ -114,6 +114,8 @@ def export(format):
             mimetype="text/plain",
             headers={"Content-disposition": "attachment; filename=satisfacao.txt"}
         )
+    
+    return Response("Invalid format", status=400)
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)
