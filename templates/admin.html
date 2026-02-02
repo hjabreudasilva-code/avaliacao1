@@ -27,13 +27,11 @@
             color: #94a3b8;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             border-radius: 16px;
-            margin-bottom: 8px;
         }
 
         .nav-item:hover, .nav-item.active {
             color: #fff;
             background: rgba(255, 255, 255, 0.05);
-            transform: translateX(4px);
         }
 
         .nav-item.active {
@@ -44,157 +42,125 @@
         .glass-card {
             background: rgba(15, 23, 42, 0.6);
             border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 32px;
+            border-radius: 24px;
             backdrop-filter: blur(12px);
-            transition: all 0.3s ease;
         }
 
-        .glass-card:hover {
-            border-color: rgba(255, 255, 255, 0.1);
-            background: rgba(15, 23, 42, 0.8);
-            transform: translateY(-2px);
-        }
-
-        .stat-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.25rem;
-        }
-
-        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar { width: 4px; }
         ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col lg:flex-row">
-    <!-- Sidebar -->
-    <aside class="w-full lg:w-72 sidebar p-8 flex flex-col h-screen sticky top-0">
-        <div class="flex items-center gap-4 mb-16">
-            <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20">
-                <i class="fas fa-chart-line text-white"></i>
+    <!-- Sidebar / Topbar Mobile -->
+    <aside class="w-full lg:w-72 sidebar p-4 sm:p-8 flex flex-col lg:h-screen lg:sticky lg:top-0 z-50">
+        <div class="flex items-center justify-between lg:justify-start gap-4 mb-4 lg:mb-16">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 bg-blue-600 rounded-lg sm:rounded-xl flex items-center justify-center">
+                    <i class="fas fa-chart-line text-white text-sm sm:text-base"></i>
+                </div>
+                <h2 class="text-lg sm:text-xl font-bold tracking-tight">Analytics <span class="text-blue-500">Pro</span></h2>
             </div>
-            <h2 class="text-xl font-bold tracking-tight">Analytics <span class="text-blue-500">Pro</span></h2>
+            <!-- Mobile Toggle Placeholder (Not needed with current structure but good for space) -->
+            <div class="lg:hidden text-slate-400">
+                <i class="fas fa-bars"></i>
+            </div>
         </div>
 
-        <nav class="flex-1">
-            <p class="text-[10px] font-black text-slate-600 uppercase tracking-[0.2em] mb-6 px-4">Menu Principal</p>
-            <a href="#" class="nav-item active p-4 flex items-center gap-4 text-sm font-semibold">
-                <i class="fas fa-th-large w-5"></i> Dashboard
+        <nav class="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 scrollbar-hide">
+            <a href="#" class="nav-item active p-3 sm:p-4 flex items-center gap-3 text-xs sm:text-sm font-semibold whitespace-nowrap">
+                <i class="fas fa-th-large w-4"></i> Dashboard
             </a>
-            <a href="/logout" class="nav-item p-4 flex items-center gap-4 text-sm font-semibold text-red-400 hover:text-red-300">
-                <i class="fas fa-sign-out-alt w-5"></i> Sair do Sistema
+            <a href="/logout" class="nav-item p-3 sm:p-4 flex items-center gap-3 text-xs sm:text-sm font-semibold text-red-400 whitespace-nowrap">
+                <i class="fas fa-sign-out-alt w-4"></i> Sair
             </a>
         </nav>
 
-        <div class="mt-auto space-y-4">
+        <div class="hidden lg:block mt-auto space-y-4">
             <div class="bg-blue-600/5 rounded-2xl p-6 border border-blue-500/10">
                 <h4 class="text-[10px] font-black text-blue-400 uppercase tracking-widest mb-4">Relatórios</h4>
                 <div class="grid grid-cols-2 gap-2">
-                    <a href="/export/csv" class="bg-blue-600 text-white py-2 rounded-lg text-center text-[10px] font-bold hover:bg-blue-700 transition">CSV</a>
-                    <a href="/export/txt" class="bg-slate-800 text-white py-2 rounded-lg text-center text-[10px] font-bold hover:bg-slate-700 transition">TXT</a>
+                    <a href="/export/csv" class="bg-blue-600 text-white py-2 rounded-lg text-center text-[10px] font-bold">CSV</a>
+                    <a href="/export/txt" class="bg-slate-800 text-white py-2 rounded-lg text-center text-[10px] font-bold">TXT</a>
                 </div>
             </div>
-            <p class="text-[10px] text-slate-600 font-bold text-center uppercase tracking-widest">© 2026 AutoAdmin</p>
         </div>
     </aside>
 
     <!-- Main -->
-    <main class="flex-1 p-6 lg:p-12 xl:p-16">
-        <header class="mb-16 flex flex-col xl:flex-row justify-between items-start xl:items-center gap-8">
-            <div class="space-y-2">
-                <h1 class="text-4xl md:text-5xl font-black tracking-tighter">Visão Geral.</h1>
-                <p class="text-slate-500 font-medium">Relatórios detalhados e análise de tendências.</p>
+    <main class="flex-1 p-4 sm:p-8 lg:p-12 xl:p-16 space-y-8 lg:space-y-12">
+        <header class="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6 lg:gap-8">
+            <div class="space-y-1 sm:space-y-2">
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter">Visão Geral.</h1>
+                <p class="text-slate-500 text-sm sm:text-base font-medium">Relatórios em tempo real.</p>
             </div>
 
-            <div class="flex gap-4 p-3 bg-slate-900/40 rounded-[24px] border border-slate-800/50 backdrop-filter blur-md">
-                <div class="flex flex-col gap-1">
-                    <span class="text-[9px] font-black text-slate-500 uppercase px-2">Data Principal</span>
-                    <input type="date" name="date" value="{{ filter_date }}" class="bg-transparent p-2 text-xs font-bold outline-none border-none cursor-pointer" onchange="window.location.href='?date='+this.value+'&compare_date={{ compare_date or '' }}'">
+            <div class="w-full xl:w-auto flex flex-wrap gap-2 sm:gap-4 p-3 bg-slate-900/40 rounded-2xl border border-slate-800/50 backdrop-filter blur-md">
+                <div class="flex-1 min-w-[120px] flex flex-col gap-1">
+                    <span class="text-[8px] font-black text-slate-500 uppercase px-2">Principal</span>
+                    <input type="date" value="{{ filter_date }}" class="bg-transparent p-1 text-[10px] sm:text-xs font-bold outline-none cursor-pointer text-blue-400" onchange="window.location.href='?date='+this.value+'&compare_date={{ compare_date or '' }}'">
                 </div>
-                <div class="w-px h-10 bg-slate-800 my-auto"></div>
-                <div class="flex flex-col gap-1">
-                    <span class="text-[9px] font-black text-slate-500 uppercase px-2">Comparar</span>
-                    <input type="date" name="compare_date" value="{{ compare_date or '' }}" class="bg-transparent p-2 text-xs font-bold outline-none border-none cursor-pointer" onchange="window.location.href='?date={{ filter_date }}&compare_date='+this.value">
+                <div class="flex-1 min-w-[120px] flex flex-col gap-1">
+                    <span class="text-[8px] font-black text-slate-500 uppercase px-2">Comparar</span>
+                    <input type="date" value="{{ compare_date or '' }}" class="bg-transparent p-1 text-[10px] sm:text-xs font-bold outline-none cursor-pointer text-slate-400" onchange="window.location.href='?date={{ filter_date }}&compare_date='+this.value">
                 </div>
             </div>
         </header>
 
         <!-- Stats Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-            <div class="glass-card p-8">
-                <div class="flex justify-between items-start mb-6">
-                    <div class="stat-icon bg-slate-800 text-slate-400"><i class="fas fa-users"></i></div>
-                    {% if compare_stats %}
-                    <span class="text-[10px] font-bold text-slate-500 bg-slate-800 px-2 py-1 rounded-md">REF ATIVA</span>
-                    {% endif %}
-                </div>
-                <p class="text-slate-500 text-[10px] font-black uppercase tracking-widest mb-1">Total Geral</p>
-                <h3 class="text-5xl font-black">{{ total }}</h3>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+            <div class="glass-card p-4 sm:p-8 flex flex-col justify-between">
+                <p class="text-slate-500 text-[8px] sm:text-[10px] font-black uppercase tracking-widest mb-1 sm:mb-2">Total</p>
+                <h3 class="text-2xl sm:text-5xl font-black">{{ total }}</h3>
             </div>
-            
-            <div class="glass-card p-8 border-b-4 border-green-500/50">
-                <div class="stat-icon bg-green-500/10 text-green-500 mb-6"><i class="fas fa-star"></i></div>
-                <p class="text-slate-500 text-[10px] font-black uppercase tracking-widest mb-1">Excelentes</p>
-                <h3 class="text-5xl font-black text-green-500">{{ stats.get('Muito Satisfeito', 0) }}</h3>
+            <div class="glass-card p-4 sm:p-8 border-b-4 border-green-500/50 flex flex-col justify-between">
+                <p class="text-green-500/80 text-[8px] sm:text-[10px] font-black uppercase tracking-widest mb-1 sm:mb-2">Excelente</p>
+                <h3 class="text-2xl sm:text-5xl font-black text-green-500">{{ stats.get('Muito Satisfeito', 0) }}</h3>
             </div>
-
-            <div class="glass-card p-8 border-b-4 border-blue-500/50">
-                <div class="stat-icon bg-blue-500/10 text-blue-500 mb-6"><i class="fas fa-smile"></i></div>
-                <p class="text-slate-500 text-[10px] font-black uppercase tracking-widest mb-1">Bons</p>
-                <h3 class="text-5xl font-black text-blue-500">{{ stats.get('Satisfeito', 0) }}</h3>
+            <div class="glass-card p-4 sm:p-8 border-b-4 border-blue-500/50 flex flex-col justify-between">
+                <p class="text-blue-500/80 text-[8px] sm:text-[10px] font-black uppercase tracking-widest mb-1 sm:mb-2">Bom</p>
+                <h3 class="text-2xl sm:text-5xl font-black text-blue-400">{{ stats.get('Satisfeito', 0) }}</h3>
             </div>
-
-            <div class="glass-card p-8 border-b-4 border-red-500/50">
-                <div class="stat-icon bg-red-500/10 text-red-500 mb-6"><i class="fas fa-exclamation-triangle"></i></div>
-                <p class="text-slate-500 text-[10px] font-black uppercase tracking-widest mb-1">Críticos</p>
-                <h3 class="text-5xl font-black text-red-500">{{ stats.get('Insatisfeito', 0) }}</h3>
+            <div class="glass-card p-4 sm:p-8 border-b-4 border-red-500/50 flex flex-col justify-between">
+                <p class="text-red-500/80 text-[8px] sm:text-[10px] font-black uppercase tracking-widest mb-1 sm:mb-2">Crítico</p>
+                <h3 class="text-2xl sm:text-5xl font-black text-red-500">{{ stats.get('Insatisfeito', 0) }}</h3>
             </div>
         </div>
 
-        <div class="grid grid-cols-1 2xl:grid-cols-2 gap-8">
-            <div class="glass-card p-10">
-                <div class="flex justify-between items-center mb-10">
-                    <h4 class="text-xl font-bold tracking-tight uppercase">Performance Comparativa</h4>
-                    <i class="fas fa-chart-simple text-slate-700 text-xl"></i>
-                </div>
-                <div class="h-[400px]"><canvas id="barChart"></canvas></div>
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-8">
+            <div class="glass-card p-6 sm:p-10">
+                <h4 class="text-xs sm:text-sm font-bold tracking-tight uppercase mb-6 sm:mb-10 text-slate-400">Tendência</h4>
+                <div class="h-[250px] sm:h-[350px]"><canvas id="barChart"></canvas></div>
             </div>
 
-            <div class="glass-card p-10">
-                <div class="flex justify-between items-center mb-10">
-                    <h4 class="text-xl font-bold tracking-tight uppercase">Mix de Satisfação</h4>
-                    <i class="fas fa-chart-pie text-slate-700 text-xl"></i>
-                </div>
-                <div class="h-[400px]"><canvas id="pieChart"></canvas></div>
+            <div class="glass-card p-6 sm:p-10">
+                <h4 class="text-xs sm:text-sm font-bold tracking-tight uppercase mb-6 sm:mb-10 text-slate-400">Distribuição</h4>
+                <div class="h-[250px] sm:h-[350px]"><canvas id="pieChart"></canvas></div>
             </div>
 
-            <div class="glass-card p-10 2xl:col-span-2 overflow-hidden">
-                <h4 class="text-xl font-bold tracking-tight uppercase mb-10 text-center">Registos em Tempo Real</h4>
+            <div class="glass-card p-6 sm:p-10 xl:col-span-2 overflow-hidden">
+                <h4 class="text-xs sm:text-sm font-bold tracking-tight uppercase mb-6 sm:mb-10 text-slate-400">Fluxo</h4>
                 <div class="overflow-x-auto">
-                    <table class="w-full">
-                        <thead>
-                            <tr class="text-left text-[10px] font-black text-slate-600 uppercase tracking-[0.2em] border-b border-slate-800/50">
-                                <th class="pb-8 px-6">Indicador</th>
-                                <th class="pb-8">Feedback Nível</th>
-                                <th class="pb-8">Horário</th>
-                                <th class="pb-8 text-right px-6">Data</th>
+                    <table class="w-full min-w-[500px]">
+                        <thead class="text-[10px] font-black text-slate-600 uppercase tracking-widest border-b border-slate-800/50">
+                            <tr>
+                                <th class="pb-6 text-left">Status</th>
+                                <th class="pb-6 text-left">Nível</th>
+                                <th class="pb-6 text-left">Hora</th>
+                                <th class="pb-6 text-right">Data</th>
                             </tr>
                         </thead>
-                        <tbody class="text-sm font-bold">
+                        <tbody class="text-xs sm:text-sm font-bold">
                             {% for row in history %}
-                            <tr class="border-b border-slate-800/30 hover:bg-white/[0.02] transition">
-                                <td class="py-6 px-6">
-                                    <div class="w-3 h-3 rounded-full 
-                                        {% if row['satisfaction_level'] == 'Muito Satisfeito' %}bg-green-500 shadow-[0_0_12px_rgba(34,197,94,0.4)]
-                                        {% elif row['satisfaction_level'] == 'Satisfeito' %}bg-blue-500 shadow-[0_0_12px_rgba(59,130,246,0.4)]
-                                        {% else %}bg-red-500 shadow-[0_0_12px_rgba(239,68,68,0.4)]{% endif %}"></div>
+                            <tr class="border-b border-slate-800/20">
+                                <td class="py-4 sm:py-6 text-left">
+                                    <div class="w-2 h-2 rounded-full 
+                                        {% if row['satisfaction_level'] == 'Muito Satisfeito' %}bg-green-500
+                                        {% elif row['satisfaction_level'] == 'Satisfeito' %}bg-blue-500
+                                        {% else %}bg-red-500{% endif %}"></div>
                                 </td>
                                 <td>{{ row['satisfaction_level'] }}</td>
                                 <td class="text-slate-500">{{ row['time'] }}</td>
-                                <td class="text-slate-500 text-right px-6">{{ row['date'] }}</td>
+                                <td class="text-slate-500 text-right">{{ row['date'] }}</td>
                             </tr>
                             {% endfor %}
                         </tbody>
@@ -202,33 +168,33 @@
                 </div>
             </div>
         </div>
+        
+        <!-- Mobile Reports (Only visible on small screens) -->
+        <div class="lg:hidden grid grid-cols-2 gap-4 mt-8">
+            <a href="/export/csv" class="bg-blue-600/10 text-blue-400 py-3 rounded-xl text-center text-[10px] font-black border border-blue-500/20">EXPORTAR CSV</a>
+            <a href="/export/txt" class="bg-white/5 text-white py-3 rounded-xl text-center text-[10px] font-black border border-white/10">EXPORTAR TXT</a>
+        </div>
     </main>
 
     <script>
         Chart.defaults.color = '#475569';
-        Chart.defaults.font.weight = '700';
-        Chart.defaults.font.size = 10;
+        Chart.defaults.font.size = 9;
 
-        const barCtx = document.getElementById('barChart');
-        new Chart(barCtx, {
+        new Chart(document.getElementById('barChart'), {
             type: 'bar',
             data: {
-                labels: ['EXCELENTE', 'BOM', 'CRÍTICO'],
+                labels: ['EX', 'BO', 'CR'],
                 datasets: [
                     {
-                        label: 'Principal',
                         data: [{{ stats.get('Muito Satisfeito', 0) }}, {{ stats.get('Satisfeito', 0) }}, {{ stats.get('Insatisfeito', 0) }}],
-                        backgroundColor: '#2563eb',
-                        borderRadius: 12,
-                        barThickness: 40
+                        backgroundColor: '#3b82f6',
+                        borderRadius: 8
                     }
                     {% if compare_stats %},
                     {
-                        label: 'Referência',
                         data: [{{ compare_stats.get('Muito Satisfeito', 0) }}, {{ compare_stats.get('Satisfeito', 0) }}, {{ compare_stats.get('Insatisfeito', 0) }}],
                         backgroundColor: 'rgba(255,255,255,0.05)',
-                        borderRadius: 12,
-                        barThickness: 40
+                        borderRadius: 8
                     }
                     {% endif %}
                 ]
@@ -238,8 +204,8 @@
                 maintainAspectRatio: false,
                 plugins: { legend: { display: false } },
                 scales: {
-                    y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.02)' }, border: { display: false } },
-                    x: { grid: { display: false }, border: { display: false } }
+                    y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.02)' } },
+                    x: { grid: { display: false } }
                 }
             }
         });
@@ -247,19 +213,18 @@
         new Chart(document.getElementById('pieChart'), {
             type: 'doughnut',
             data: {
-                labels: ['EXCELENTE', 'BOM', 'CRÍTICO'],
+                labels: ['EX', 'BO', 'CR'],
                 datasets: [{
                     data: [{{ stats.get('Muito Satisfeito', 0) }}, {{ stats.get('Satisfeito', 0) }}, {{ stats.get('Insatisfeito', 0) }}],
                     backgroundColor: ['#22c55e', '#3b82f6', '#ef4444'],
-                    borderWidth: 0,
-                    hoverOffset: 20
+                    borderWidth: 0
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                cutout: '82%',
-                plugins: { legend: { position: 'bottom', labels: { padding: 30, color: '#94a3b8' } } }
+                cutout: '80%',
+                plugins: { legend: { position: 'bottom' } }
             }
         });
     </script>
