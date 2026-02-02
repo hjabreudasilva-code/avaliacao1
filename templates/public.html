@@ -5,45 +5,89 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pesquisa de Satisfação</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <style>
-        body { background-color: #f3f4f6; overflow: hidden; }
-        .emoji-btn { transition: transform 0.2s; }
-        .emoji-btn:active { transform: scale(0.9); }
+        body { 
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            overflow: hidden; 
+            font-family: 'Inter', sans-serif;
+        }
+        .emoji-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .emoji-card:hover {
+            transform: translateY(-10px) scale(1.05);
+        }
+        .emoji-card:active {
+            transform: scale(0.95);
+        }
         .timeout-overlay {
             display: none;
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(255,255,255,0.9);
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(8px);
             z-index: 50;
             justify-content: center;
             align-items: center;
             flex-direction: column;
         }
+        .success-checkmark {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto;
+        }
+        .check-icon {
+            width: 80px;
+            height: 80px;
+            position: relative;
+            border-radius: 50%;
+            box-sizing: content-box;
+            border: 4px solid #4CAF50;
+        }
+        .check-icon::before {
+            top: 37px;
+            left: 14px;
+            width: 31px;
+            transform: rotate(45deg);
+        }
+        .check-icon::after {
+            top: 25px;
+            left: 31px;
+            width: 47px;
+            transform: rotate(-45deg);
+        }
     </style>
 </head>
 <body class="h-screen flex items-center justify-center">
-    <div id="timeout-overlay" class="timeout-overlay">
-        <h2 class="text-4xl font-bold text-green-600 mb-4">Obrigado!</h2>
-        <p class="text-xl text-gray-600">Sua opinião é muito importante para nós.</p>
+    <div id="timeout-overlay" class="timeout-overlay animate__animated animate__fadeIn">
+        <div class="bg-white p-12 rounded-3xl shadow-2xl text-center border-t-8 border-green-500">
+            <div class="text-7xl mb-6">✅</div>
+            <h2 class="text-5xl font-black text-gray-800 mb-4">Obrigado!</h2>
+            <p class="text-2xl text-gray-600">Sua avaliação foi registada com sucesso.</p>
+        </div>
     </div>
 
-    <div class="text-center w-full max-w-4xl px-4">
-        <h1 class="text-5xl md:text-6xl font-extrabold text-gray-800 mb-16">Como foi o seu atendimento?</h1>
+    <div class="text-center w-full max-w-6xl px-4">
+        <div class="mb-16">
+            <h1 class="text-6xl md:text-7xl font-black text-slate-900 mb-4 tracking-tight">Avalie-nos</h1>
+            <p class="text-2xl text-slate-500 font-medium">Sua opinião ajuda-nos a melhorar o nosso serviço.</p>
+        </div>
         
-        <div class="grid grid-cols-3 gap-8 md:gap-12">
-            <button onclick="submitVote('Muito Satisfeito')" class="emoji-btn flex flex-col items-center">
-                <span class="text-8xl md:text-9xl mb-4">🤩</span>
-                <span class="text-xl md:text-2xl font-bold text-green-600">Muito Satisfeito</span>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+            <button onclick="submitVote('Muito Satisfeito')" class="emoji-card bg-white p-10 rounded-[3rem] shadow-xl hover:shadow-2xl border-b-8 border-green-500 flex flex-col items-center">
+                <span class="text-9xl mb-6 animate__animated animate__pulse animate__infinite">🤩</span>
+                <span class="text-3xl font-black text-green-600 uppercase tracking-wider">Muito Satisfeito</span>
             </button>
             
-            <button onclick="submitVote('Satisfeito')" class="emoji-btn flex flex-col items-center">
-                <span class="text-8xl md:text-9xl mb-4">🙂</span>
-                <span class="text-xl md:text-2xl font-bold text-blue-600">Satisfeito</span>
+            <button onclick="submitVote('Satisfeito')" class="emoji-card bg-white p-10 rounded-[3rem] shadow-xl hover:shadow-2xl border-b-8 border-blue-500 flex flex-col items-center">
+                <span class="text-9xl mb-6">🙂</span>
+                <span class="text-3xl font-black text-blue-600 uppercase tracking-wider">Satisfeito</span>
             </button>
             
-            <button onclick="submitVote('Insatisfeito')" class="emoji-btn flex flex-col items-center">
-                <span class="text-8xl md:text-9xl mb-4">😕</span>
-                <span class="text-xl md:text-2xl font-bold text-red-600">Insatisfeito</span>
+            <button onclick="submitVote('Insatisfeito')" class="emoji-card bg-white p-10 rounded-[3rem] shadow-xl hover:shadow-2xl border-b-8 border-red-500 flex flex-col items-center">
+                <span class="text-9xl mb-6">😕</span>
+                <span class="text-3xl font-black text-red-600 uppercase tracking-wider">Insatisfeito</span>
             </button>
         </div>
     </div>
@@ -66,9 +110,15 @@
                 overlay.style.display = 'flex';
                 
                 setTimeout(() => {
-                    overlay.style.display = 'none';
-                    isProcessing = false;
-                }, 3000); // 3 seconds timeout
+                    overlay.classList.remove('animate__fadeIn');
+                    overlay.classList.add('animate__fadeOut');
+                    setTimeout(() => {
+                        overlay.style.display = 'none';
+                        overlay.classList.remove('animate__fadeOut');
+                        overlay.classList.add('animate__fadeIn');
+                        isProcessing = false;
+                    }, 500);
+                }, 2500);
             })
             .catch(err => {
                 console.error(err);
