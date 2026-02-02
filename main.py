@@ -1,55 +1,119 @@
-from flask import Flask, render_template, send_from_directory
+from flask import Flask, render_template, request, jsonify, send_from_directory, Response
+import sqlite3
+from datetime import datetime
 import os
+import csv
+import io
 
 app = Flask(__name__)
 
-# Ensure we can serve images from attached_assets
-ASSETS_DIR = os.path.join(os.getcwd(), 'attached_assets')
+# Database configuration
+DATABASE = 'satisfaction.db'
 
-# Mock data for cars based on the images provided
-CARS = [
-    {
-        "id": 1,
-        "name": "Luxury Sedan",
-        "price": "R$ 150.000",
-        "year": "2023",
-        "image": "Image_(6)_1770035975466.jfif",
-        "details": "Conforto e sofisticação em cada detalhe."
-    },
-    {
-        "id": 2,
-        "name": "SUV Premium",
-        "price": "R$ 210.000",
-        "year": "2024",
-        "image": "Image_(7)_1770036038863.jfif",
-        "details": "Espaço e potência para toda a família."
-    },
-    {
-        "id": 3,
-        "name": "Esportivo Turbo",
-        "price": "R$ 350.000",
-        "year": "2022",
-        "image": "Image_(8)_1770036042500.jfif",
-        "details": "Velocidade e adrenalina pura."
-    },
-    {
-        "id": 4,
-        "name": "Hatch Moderno",
-        "price": "R$ 85.000",
-        "year": "2023",
-        "image": "Image_(9)_1770036046370.jfif",
-        "details": "Agilidade urbana com tecnologia de ponta."
-    }
-]
+def get_db_connection():
+    conn = sqlite3.connect(DATABASE)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+def init_db():
+    if not os.path.exists(DATABASE):
+        conn = get_db_connection()
+        conn.execute('''
+            CREATE TABLE IF NOT EXISTS responses (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                satisfaction_level TEXT NOT NULL,
+                date TEXT NOT NULL,
+                time TEXT NOT NULL,
+                day_of_week TEXT NOT NULL
+            )
+        ''')
+        conn.commit()
+        conn.close()
+
+init_db()
 
 @app.route('/')
 def index():
-    return render_template('index.html', cars=CARS)
+    return render_template('public.html')
 
-@app.route('/assets/<path:filename>')
-def serve_asset(filename):
-    return send_from_directory(ASSETS_DIR, filename)
+@app.route('/submit', methods=['POST'])
+def submit():
+    data = request.json
+    level = data.get('level')
+    
+    if level not in ['Muito Satisfeito', 'Satisfeito', 'Insatisfeito']:
+        return jsonify({'status': 'error', 'message': 'Invalid level'}), 400
+        
+    now = datetime.now()
+    date_str = now.strftime('%Y-%m-%d')
+    time_str = now.strftime('%H:%M:%S')
+    day_str = now.strftime('%A') # This will be in English, can be translated if needed
+    
+    # Portuguese translation for day of week
+    days = {
+        'Monday': 'Segunda-feira',
+        'Tuesday': 'Terça-feira',
+        'Wednesday': 'Quarta-feira',
+        'Thursday': 'Quinta-feira',
+        'Friday': 'Sexta-feira',
+        'Saturday': 'Sábado',
+        'Sunday': 'Domingo'
+    }
+    day_pt = days.get(day_str, day_str)
+
+    conn = get_db_connection()
+    conn.execute('INSERT INTO responses (satisfaction_level, date, time, day_of_week) VALUES (?, ?, ?, ?)',
+                 (level, date_str, time_str, day_pt))
+    conn.commit()
+    conn.close()
+    
+    return jsonify({'status': 'success'})
+
+@app.route('/admin_2026')
+def admin():
+    conn = get_db_connection()
+    
+    # Summary stats
+    rows = conn.execute('SELECT satisfaction_level, COUNT(*) as count FROM responses GROUP BY satisfaction_level').fetchall()
+    stats = {row['satisfaction_level']: row['count'] for row in rows}
+    
+    total = sum(stats.values())
+    
+    # All records for history
+    history = conn.execute('SELECT * FROM responses ORDER BY date DESC, time DESC LIMIT 100').fetchall()
+    
+    conn.close()
+    return render_template('admin.html', stats=stats, total=total, history=history)
+
+@app.route('/export/<format>')
+def export(format):
+    conn = get_db_connection()
+    rows = conn.execute('SELECT * FROM responses ORDER BY date DESC, time DESC').fetchall()
+    conn.close()
+    
+    if format == 'csv':
+        output = io.StringIO()
+        writer = csv.writer(output)
+        writer.writerow(['ID', 'Nível', 'Data', 'Hora', 'Dia da Semana'])
+        for row in rows:
+            writer.writerow([row['id'], row['satisfaction_level'], row['date'], row['time'], row['day_of_week']])
+        
+        return Response(
+            output.getvalue(),
+            mimetype="text/csv",
+            headers={"Content-disposition": "attachment; filename=satisfacao.csv"}
+        )
+    
+    elif format == 'txt':
+        output = io.StringIO()
+        for row in rows:
+            output.write(f"ID: {row['id']} | Nível: {row['satisfaction_level']} | Data: {row['date']} | Hora: {row['time']} | Dia: {row['day_of_week']}\n")
+            
+        return Response(
+            output.getvalue(),
+            mimetype="text/plain",
+            headers={"Content-disposition": "attachment; filename=satisfacao.txt"}
+        )
 
 if __name__ == '__main__':
-    # Bind to 0.0.0.0:5000 as required
     app.run(host='0.0.0.0', port=5000)

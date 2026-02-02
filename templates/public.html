@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisa de Satisfação</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #f3f4f6; overflow: hidden; }
+        .emoji-btn { transition: transform 0.2s; }
+        .emoji-btn:active { transform: scale(0.9); }
+        .timeout-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.9);
+            z-index: 50;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body class="h-screen flex items-center justify-center">
+    <div id="timeout-overlay" class="timeout-overlay">
+        <h2 class="text-4xl font-bold text-green-600 mb-4">Obrigado!</h2>
+        <p class="text-xl text-gray-600">Sua opinião é muito importante para nós.</p>
+    </div>
+
+    <div class="text-center w-full max-w-4xl px-4">
+        <h1 class="text-5xl md:text-6xl font-extrabold text-gray-800 mb-16">Como foi o seu atendimento?</h1>
+        
+        <div class="grid grid-cols-3 gap-8 md:gap-12">
+            <button onclick="submitVote('Muito Satisfeito')" class="emoji-btn flex flex-col items-center">
+                <span class="text-8xl md:text-9xl mb-4">🤩</span>
+                <span class="text-xl md:text-2xl font-bold text-green-600">Muito Satisfeito</span>
+            </button>
+            
+            <button onclick="submitVote('Satisfeito')" class="emoji-btn flex flex-col items-center">
+                <span class="text-8xl md:text-9xl mb-4">🙂</span>
+                <span class="text-xl md:text-2xl font-bold text-blue-600">Satisfeito</span>
+            </button>
+            
+            <button onclick="submitVote('Insatisfeito')" class="emoji-btn flex flex-col items-center">
+                <span class="text-8xl md:text-9xl mb-4">😕</span>
+                <span class="text-xl md:text-2xl font-bold text-red-600">Insatisfeito</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let isProcessing = false;
+
+        function submitVote(level) {
+            if (isProcessing) return;
+            isProcessing = true;
+
+            fetch('/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ level: level })
+            })
+            .then(res => res.json())
+            .then(data => {
+                const overlay = document.getElementById('timeout-overlay');
+                overlay.style.display = 'flex';
+                
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                    isProcessing = false;
+                }, 3000); // 3 seconds timeout
+            })
+            .catch(err => {
+                console.error(err);
+                isProcessing = false;
+            });
+        }
+    </script>
+</body>
+</html>
